@@ -1,0 +1,315 @@
+//Auto.h
+// Created by Maximilian Timonin on 21.01.26.
+//
+// Die # sind eine Prüfung
+/* Wennn eine Header Datei mehrmals inkludiert wird (direkt oder indirekt) hast du plötzlich
+ * klassen doppelt definiert
+ * enums mehrfach vorhanden
+ * compiler fehler ohne ende
+ */
+
+#ifndef OBJEKTORIENTIERUNGLEASING_AUTO_H // "Wenn Fahrzeug noch nicht exestiert"
+#define OBJEKTORIENTIERUNGLEASING_AUTO_H // "dann merke dir: Auto exestiert jetzt"
+#include "Fahrzeug.h"
+
+class Auto : public Fahrzeug {
+public:
+    Auto(string hersteller, string model, int baujahr, int ps, string position) : Fahrzeug (hersteller, model, baujahr, ps, position){};
+
+};
+#endif //OBJEKTORIENTIERUNGLEASING_AUTO_H // Ende dieser Prüfung
+------------------------------
+//Fahrzeug.h
+// Created by Maximilian Timonin on 21.01.26.
+//
+
+#ifndef OBJEKTORIENTIERUNGLEASING_FAHRZEUGE_H
+#define OBJEKTORIENTIERUNGLEASING_FAHRZEUGE_H
+#include "FahrzeugTyp.h"
+#include <string>
+using namespace std;
+
+
+class Fahrzeug {
+protected:
+    FahrzeugTyp typ;
+    string hersteller;
+    string model;
+    int baujahr;
+    int ps;
+    string position; // Für den Verkehr, Flugzeug = Luft, Zug = Gleise, Auto = Straße;
+
+public:
+    //Konstruktor
+    Fahrzeug();
+    Fahrzeug(FahrzeugTyp typ);
+    Fahrzeug(string hersteller, string model, int baujahr, int ps, string position);
+
+    //Setter zum verändern des Wertes
+    void setHersteller(string hersteller);
+    void setModel(string model);
+    void setBaujahr(int baujahr);
+    void setPS(int ps);
+    void setPosition(string position);
+
+    //Getter zum abrufen der Werte, da sie sonst nicht abrufbar wären, da privat
+    string getHersteller();
+    string getModel();
+    int getBaujahr();
+    int getPS();
+    string getPosition();
+    FahrzeugTyp getTyp();
+     void ausgabe();
+};
+#endif //OBJEKTORIENTIERUNGLEASING_FAHRZEUGE_H
+----------------------------------
+//Fahrzeugtyp.h
+// Created by Maximilian Timonin on 21.01.26.
+//
+
+#ifndef OBJEKTORIENTIERUNGLEASING_FAHRZEUGTYP_H
+#define OBJEKTORIENTIERUNGLEASING_FAHRZEUGTYP_H
+
+enum FahrzeugTyp {
+    AUTO, MOTORRAD, LKW, ZUG, FLUGZEUG
+};
+
+#endif //OBJEKTORIENTIERUNGLEASING_FAHRZEUGTYP_H
+---------------------
+//Flugzeug.h
+// Created by Maximilian Timonin on 21.01.26.
+//
+
+#ifndef OBJEKTORIENTIERUNGLEASING_FLUGZEUG_H
+#define OBJEKTORIENTIERUNGLEASING_FLUGZEUG_H
+class Flugzeug : public Fahrzeug{
+public:
+    Flugzeug (string hersteller, string model, int baujahr, int ps, string position) : Fahrzeug (FLUGZEUG) {
+        this->hersteller = hersteller;
+        this->model = model;
+        this->baujahr = baujahr;
+        this->ps = ps;
+        this->position = position;
+    }
+};
+#endif //OBJEKTORIENTIERUNGLEASING_FLUGZEUG_H
+
+/* Für mögliche neue Features für Flugzeug:
+     * Reichweite: ca 4.000 km
+     * max Geschwindigkeit: 835 kmh;
+     * Sitzplätze 7-9;
+     * Antrieb: 2x Turbodan
+     * Einsatz: Geschäftsreisen/Privatflüge;
+     */
+-----------------------
+//lkw.h
+// Created by Maximilian Timonin on 21.01.26.
+//
+
+#ifndef OBJEKTORIENTIERUNGLEASING_LKW_H
+#define OBJEKTORIENTIERUNGLEASING_LKW_H
+class Lkw : public Fahrzeug{
+public:
+    Lkw (string hersteller, string model, int baujahr, int ps, string position) : Fahrzeug(LKW) {
+        this->hersteller = hersteller;
+        this->model = model;
+        this->baujahr = baujahr;
+        this->ps = ps;
+        this->position = position;
+    }
+};
+#endif //OBJEKTORIENTIERUNGLEASING_LKW_H
+------------------------
+//Motorrad.h
+// Created by Maximilian Timonin on 21.01.26.
+//
+
+#ifndef OBJEKTORIENTIERUNGLEASING_MOTORRAD_H
+#define OBJEKTORIENTIERUNGLEASING_MOTORRAD_H
+#include <string>
+
+class Motorrad : public Fahrzeug{
+public:
+        Motorrad (string hersteller, string model, int baujahr, int ps, string position) : Fahrzeug(MOTORRAD) {
+        this->hersteller = hersteller;
+        this->model = model;
+        this->baujahr = baujahr;
+        this->ps = ps;
+        this->position = position;
+    }
+};
+#endif //OBJEKTORIENTIERUNGLEASING_MOTORRAD_H
+------------------------------
+//Zug.h
+// Created by Maximilian Timonin on 21.01.26.
+//
+
+#ifndef OBJEKTORIENTIERUNGLEASING_ZUG_H
+#define OBJEKTORIENTIERUNGLEASING_ZUG_H
+class Zug : public Fahrzeug{
+public:
+    Zug (string hersteller, string model, int baujahr, int ps, string position) : Fahrzeug(ZUG) {
+        this->hersteller = hersteller;
+        this->model = model;
+        this->baujahr = baujahr;
+        this->ps = ps;
+        this->position = position;
+    }
+};
+#endif //OBJEKTORIENTIERUNGLEASING_ZUG_H
+----------------------------
+//Fahrzeug.cpp
+// Created by Maximilian Timonin on 21.01.26.
+//
+#include "../include/Fahrzeug.h"
+#include "../include/FahrzeugTyp.h"
+#include <iostream>
+
+//Konstruktor
+Fahrzeug::Fahrzeug(){}
+
+Fahrzeug::Fahrzeug(FahrzeugTyp typ) {
+    this->typ = typ;
+
+
+}
+Fahrzeug::Fahrzeug(string hersteller, string model, int baujahr, int ps, string position) {
+    this->hersteller = hersteller;
+    this->model = model;
+    this->baujahr = baujahr;
+    this->ps = ps;
+    this->position = position;
+}
+//Setter zum verändern des Wertes
+void Fahrzeug::setHersteller(string hersteller) {
+    this->hersteller = hersteller;
+}
+
+void Fahrzeug::setModel(string model) {
+    this->model = model;
+}
+void Fahrzeug::setBaujahr(int baujahr) {
+    this->baujahr = baujahr;
+}
+void Fahrzeug::setPS(int ps) {
+    this->ps = ps;
+}
+void Fahrzeug::setPosition(string position) {
+    this->position = position;
+}
+//Getter zum auslesen des Wertes
+string Fahrzeug::getHersteller() {
+    return this->hersteller;
+}
+string Fahrzeug::getModel() {
+    return this->model;
+}
+int Fahrzeug::getBaujahr() {
+    return this->baujahr;
+}
+int Fahrzeug::getPS() {
+    return this->ps;
+}
+string Fahrzeug::getPosition() {
+    return this->position;
+}
+void Fahrzeug::ausgabe() {
+    cout << "------------------" << endl;
+    cout << "Fahrzeugtyp: ";
+    switch (typ) {
+        case AUTO: cout << "Pkw";
+            break;
+        case MOTORRAD: cout << "Motorrad";
+            break;
+        case LKW: cout << "Lkw";
+            break;
+        case ZUG: cout << "Zug";
+            break;
+        case FLUGZEUG: cout << "Flugzeug";
+            break;
+
+    }
+    cout << endl;
+    cout << "------------------" << endl;
+
+    cout << "Hersteller: "<< this->hersteller << endl;
+    cout << "Model: " << this->model << endl;
+    cout << "Baujahr: "<< this->baujahr << endl;
+    cout << "PS: "<< this->ps << endl;
+    cout << "Einsatzbereich: "<< this->position << endl;
+}
+FahrzeugTyp Fahrzeug::getTyp() {
+    return this->typ;
+}
+......................................
+//Main.cpp
+#include "include/Fahrzeug.h"
+#include "include/FahrzeugTyp.h"
+#include "include/Auto.h"
+#include "include/Flugzeug.h"
+#include <iostream>
+
+#include "include/LKW.h"
+#include "include/Motorrad.h"
+#include "include/Zug.h"
+
+using namespace std;
+
+int main() {
+    char auswahl;
+    cout << "---------------------------------------" << endl;
+    cout << "Willkommen bei unserem Leasing Programm" << endl;
+    cout << "---------------------------------------" << endl;
+
+do {
+    cout << "Über welche Leasing Fahrzeuge möchtest du mehr erfahren?" << endl;
+    cout << "1. Pkw´s" << endl;
+    cout << "2. Flugzeuge" << endl;
+    cout << "3. Motorräder" << endl;
+    cout << "4. Zug" << endl;
+    cout << "5. Lkw" << endl;
+    cout << "q -> beenden" << endl;
+    cin >> auswahl;
+
+
+        switch (auswahl) {
+            case '1': {
+                Fahrzeug* a = new Auto("BMW", "X3", 2018, 250, "Straße");
+                a->ausgabe();
+                cout << endl;
+                break;
+            }
+            case '2': {
+                Fahrzeug* f = new Flugzeug("Cessna", "Citation CJ4", 2019, 3400, "Luft");
+                f->ausgabe();
+                cout << endl;
+                break;
+            }
+            case '3': {
+                Fahrzeug* m = new Motorrad("BMW", "S 1000 XR", 2020, 165, "Straße");
+                m->ausgabe();
+                cout << endl;
+                break;
+            }
+            case '4': {
+                Fahrzeug* z = new Zug("Siemens", "Vectron MS", 2020, 8750, "Schiene");
+                z->ausgabe();
+                cout << endl;
+                break;
+            }case '5': {
+                Fahrzeug* l = new Lkw("MAN", "TGX 18.510", 2020, 510, "Straße");
+                l->ausgabe();
+                cout << endl;
+                break;
+            }case 'q': {
+                cout << "Besuchen Sie uns bald wieder!" << endl;
+                break;
+            }
+
+        }
+
+    } while (auswahl != 'q');
+
+    return 0;
+}
+
